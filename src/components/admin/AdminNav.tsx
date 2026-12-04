@@ -9,6 +9,7 @@ const ITEMS = [
     {href: "/admin/kp", label: "КП", icon: "📄"},
     {href: "/admin/stats", label: "Статистика", icon: "📊"},
     {href: "/admin/ai-seo", label: "AI-SEO", icon: "🤖"},
+    {href: "/admin/appearance", label: "Внешний вид", icon: "🎨"},
     {href: "/admin/settings", label: "Настройки", icon: "⚙️"},
 ];
 

@@ -17,7 +17,10 @@ import {
     type RelatedLink,
 } from "@/lib/articles";
 import {setSetting} from "@/lib/db";
-import {revalidateArticles} from "@/lib/revalidate";
+import {purgeNginxCache, revalidateArticles} from "@/lib/revalidate";
+import {revalidatePath} from "next/cache";
+import {HOLIDAY_THEMES} from "@/constants/holiday";
+import {markAppearance, saveAppearanceSettings, validateAppearance, type AppearanceSettings} from "@/lib/appearance";
 import {toSlug} from "@/lib/slug";
 import {isUploadUrl} from "@/lib/uploads";
 import {checkUrl, describeProblem, findLinkProblems} from "@/lib/link-check";
@@ -167,6 +170,28 @@ export const saveConfigAction = async (updates: ConfigUpdate[]): Promise<ActionR
     await requireAdmin();
     const error = saveConfig(Array.isArray(updates) ? updates : []);
     return error ? {ok: false, error} : {ok: true, message: "Настройки сохранены и уже действуют"};
+};
+
+export const saveAppearanceAction = async (value: AppearanceSettings): Promise<ActionResult> => {
+    await requireAdmin();
+    const error = validateAppearance(value);
+    if (error) return {ok: false, error};
+    saveAppearanceSettings({
+        mode: value.mode,
+        newyear: {
+            auto: Boolean(value.newyear.auto),
+            style: HOLIDAY_THEMES.includes(value.newyear.style) ? value.newyear.style : HOLIDAY_THEMES[0],
+            from: {day: value.newyear.from.day, month: value.newyear.from.month},
+            to: {day: value.newyear.to.day, month: value.newyear.to.month},
+            schedule: String(value.newyear.schedule ?? "").replace(/\s+/g, " ").trim(),
+            peekers: Boolean(value.newyear.peekers),
+        },
+    });
+    markAppearance();
+    // оформление — в общем layout: перегенерировать все страницы сайта
+    revalidatePath("/", "layout");
+    purgeNginxCache();
+    return {ok: true, message: "Сохранено, сайт уже обновлён"};
 };
 
 export const changePasswordAction = async (current: string, next: string, repeat: string): Promise<ActionResult> => {

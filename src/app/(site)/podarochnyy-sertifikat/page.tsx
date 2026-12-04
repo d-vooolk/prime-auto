@@ -6,6 +6,7 @@ import InfoCards, {type InfoCard} from "@/components/_HelperComponents/InfoCards
 import FaqBlock from "@/components/_HelperComponents/FaqBlock/FaqBlock";
 import Portfolio from "@/components/Portfolio/Portfolio";
 import FormBlock from "@/components/FormBlock/FormBlock";
+import HolidayGiftCard from "@/components/Holiday/HolidayGiftCard";
 import {SITE} from "@/constants/site";
 import {NAVIGATION_URL} from "@/constants/navigation";
 import {buildMetadata, type FaqItem} from "@/utils/seo";
@@ -62,6 +63,8 @@ const CertificatePage = () => (
                 {name: 'Подарочный сертификат', path: NAVIGATION_URL.sertifikat},
             ]}
         />
+        {/* в новогодние праздники — сертификат под лентой, см. src/lib/appearance.ts */}
+        <HolidayGiftCard/>
         <InfoCards id="certificate-terms" title="Условия" items={TERMS} light />
         <InfoCards
             id="certificate-ideas"

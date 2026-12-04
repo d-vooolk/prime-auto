@@ -1,0 +1,746 @@
+/*
+  Новогоднее оформление «Иней и свет». Включено, когда на <html> стоит
+  data-holiday="frost" — см. src/constants/holiday.ts. Без атрибута все
+  элементы скрыты.
+*/
+
+/* --- видимость --- */
+
+.holiday-only {
+    display: none;
+}
+
+html[data-holiday="frost"] .holiday-st-frost {
+    display: block;
+}
+
+/* --- цвета --- */
+
+html[data-holiday="frost"] {
+    --accent: #4F7FA0;
+    --bokeh-1: rgba(190, 225, 255, .2);
+    --bokeh-2: rgba(255, 255, 255, .14);
+    --bokeh-3: rgba(140, 190, 230, .18);
+    --bokeh-4: rgba(220, 240, 255, .2);
+    --bokeh-5: rgba(160, 200, 235, .14);
+    --glow: rgba(150, 200, 235, .35);
+    --glow-line: rgba(170, 210, 235, .8);
+    --winter-accent: #A9CBE0;
+}
+
+/* ============ Под шапкой ============ */
+
+.holiday-decor > * {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 87px; /* высота десктопной шапки */
+    z-index: 90; /* ниже шапки и мобильного меню */
+    pointer-events: none;
+}
+
+@media (max-width: 1100px) {
+    .holiday-decor > * {
+        top: 80px; /* мобильная шапка */
+    }
+}
+
+/* кромка инея: неровные ледяные зубцы */
+.holiday-frost-strip {
+    height: 16px;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 16'%3E%3Cpath d='M0 0H160V4L155 8L151 4L146 11L141 5L134 7L128 3L122 9L116 4L110 6L103 2L97 10L92 5L85 7L79 3L72 8L66 4L60 12L54 5L47 7L41 3L35 9L29 4L22 6L16 2L10 8L5 4L0 6Z' fill='%23EAF3F8' fill-opacity='.95'/%3E%3Cpath d='M12 2L14 6M47 3L49 8M97 3L98 8M134 2L136 6M66 3L67 9' stroke='%23B9D3E3' stroke-width='.8'/%3E%3C/svg%3E") repeat-x top / 160px 16px;
+    filter: drop-shadow(0 2px 3px rgba(120, 160, 190, .25));
+}
+
+html[data-holiday="frost"] :is(.desktop-header, .mobile-header) {
+    background-color: rgba(234, 243, 248, .9);
+}
+
+/* ============ Первый экран главной ============ */
+
+/* иней по углам */
+html[data-holiday="frost"] .welcome-block-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 90'%3E%3Cg stroke='%2390B8D0' stroke-width='.9' stroke-linecap='round' fill='none' opacity='.75'%3E%3Cpath d='M10 12l14 6M24 18l4-9M24 18l9 2M50 8l-6 14M44 22l-8-3M44 22l1 8M70 30l12-8M82 22l-2-9M82 22l8 3M20 50l-8 12M12 62l-8-2M12 62l3 8M58 60l14 10M72 70l5-7M72 70l2 9M40 80l12-4M52 76l-3-8'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 90px 90px repeat,
+        radial-gradient(circle at 0 0, rgba(225, 240, 250, .95), transparent 60%);
+    -webkit-mask-image: radial-gradient(circle at 0 0, #000, transparent 32%), radial-gradient(circle at 100% 100%, #000, transparent 28%), radial-gradient(circle at 100% 0, #000, transparent 18%);
+    mask-image: radial-gradient(circle at 0 0, #000, transparent 32%), radial-gradient(circle at 100% 100%, #000, transparent 28%), radial-gradient(circle at 100% 0, #000, transparent 18%);
+}
+
+/* --- карточка «Подарок водителю» — матовое стекло со снежинкой --- */
+
+html[data-holiday] .holiday-note.holiday-any {
+    display: inline-flex;
+}
+
+.holiday-note {
+    position: relative;
+    align-items: center;
+    gap: 16px;
+    margin-top: 28px;
+    padding: 14px 22px 14px 16px;
+    max-width: 480px;
+    box-sizing: border-box;
+    text-decoration: none;
+    color: var(--base-dark);
+    background: rgba(255, 255, 255, .6);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(160, 200, 225, .8);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(110, 160, 195, .22), inset 0 1px 0 rgba(255, 255, 255, .9);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.holiday-note:hover {
+    transform: translateY(-2px);
+}
+
+.holiday-note-art {
+    flex: none;
+    display: flex;
+    align-items: center;
+}
+
+.holiday-art {
+    display: block;
+}
+
+.holiday-art-flake {
+    width: 40px;
+    height: 40px;
+    color: #7FA7C2;
+}
+
+.holiday-note-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.holiday-note-script {
+    font-family: var(--comforter-font);
+    font-size: 26px;
+    line-height: 1;
+    color: var(--accent);
+}
+
+.holiday-note-title {
+    font-family: Montserrat, sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 130%;
+}
+
+.holiday-note-sub {
+    font-family: Inter, sans-serif;
+    font-size: 13px;
+    opacity: .75;
+}
+
+@media (max-width: 768px) {
+    .holiday-note {
+        margin-top: 22px;
+        width: 100%;
+        padding: 12px 16px 12px 12px;
+        gap: 12px;
+    }
+
+    .holiday-note-script {
+        font-size: 23px;
+    }
+}
+
+/* ============ Страница сертификата ============ */
+
+html[data-holiday] .holiday-gift.holiday-any {
+    display: grid;
+}
+
+.holiday-gift {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    align-items: center;
+    gap: 48px;
+    padding: 80px var(--gutter);
+    background: #F6ECD9;
+    border-bottom: 3px double rgba(158, 43, 37, .5);
+}
+
+.holiday-gift .holiday-art-pickup {
+    width: 150px;
+    height: 66px;
+    margin-bottom: 4px;
+}
+
+.holiday-gift-text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.holiday-gift-script {
+    font-family: var(--comforter-font);
+    font-size: 42px;
+    line-height: 1;
+    color: var(--holiday-accent);
+}
+
+.holiday-gift-title {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 120%;
+    color: #5A1714;
+}
+
+.holiday-gift-lead {
+    margin: 0;
+    max-width: 520px;
+    font-family: Inter, sans-serif;
+    font-size: 16px;
+    line-height: 150%;
+    color: #5E4B45;
+}
+
+.holiday-gift-card-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 30px 0 10px;
+}
+
+.holiday-gift-card {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 1.6;
+    box-sizing: border-box;
+    padding: 28px 30px;
+    border-radius: 16px;
+    background:
+        radial-gradient(ellipse at 20% 0%, rgba(162, 219, 0, .12), transparent 60%),
+        #1C1C1C;
+    color: var(--base-white);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 24px 60px rgba(28, 28, 28, .28);
+    transform: rotate(-3deg);
+}
+
+.holiday-gift-card-brand {
+    font-family: Montserrat, sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--base-green);
+}
+
+.holiday-gift-card-name {
+    font-family: Montserrat, sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 120%;
+    max-width: 60%;
+}
+
+.holiday-gift-card-note {
+    margin-top: auto;
+    font-family: Inter, sans-serif;
+    font-size: 12px;
+    color: var(--gray-on-dark);
+}
+
+.holiday-gift-ribbon-v,
+.holiday-gift-ribbon-h {
+    position: absolute;
+    background: linear-gradient(90deg, var(--holiday-ribbon-dark), var(--holiday-ribbon) 30%, var(--holiday-ribbon) 70%, var(--holiday-ribbon-dark));
+}
+
+.holiday-gift-ribbon-v {
+    top: 0;
+    bottom: 0;
+    left: 70%;
+    width: 22px;
+}
+
+.holiday-gift-ribbon-h {
+    left: 0;
+    right: 0;
+    top: 56%;
+    height: 22px;
+    background: linear-gradient(180deg, var(--holiday-ribbon-dark), var(--holiday-ribbon) 30%, var(--holiday-ribbon) 70%, var(--holiday-ribbon-dark));
+}
+
+.holiday-gift-bow {
+    position: absolute;
+    left: calc(70% + 11px);
+    top: calc(56% + 11px);
+    width: 150px;
+    transform: translate(-50%, -52%);
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .3));
+}
+
+.holiday-art-bow {
+    width: 100%;
+    height: auto;
+}
+
+@media (max-width: 900px) {
+    .holiday-gift {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 56px var(--gutter);
+    }
+
+    .holiday-gift-title {
+        font-size: 26px;
+    }
+
+    .holiday-gift-script {
+        font-size: 36px;
+    }
+
+    .holiday-gift-bow {
+        width: 116px;
+    }
+}
+
+
+/* =====================================================================
+   Оформление всего сайта
+   ===================================================================== */
+
+/* --- огни в расфокусе на тёмных блоках ---
+   Мягкие круги света, как огни через морозное стекло. Только фоновые
+   градиенты: без лишних элементов и без анимации. Огни собраны по краям,
+   чтобы не мешать тексту. */
+html[data-holiday] :is(
+    .service-page-title-container-wrapper,
+    .services-block,
+    .reviews-wrapper,
+    .not-found-wrapper,
+    footer
+) {
+    background-image:
+        radial-gradient(circle 46px at 92% 18%, var(--bokeh-1), transparent),
+        radial-gradient(circle 28px at 84% 34%, var(--bokeh-2), transparent),
+        radial-gradient(circle 64px at 97% 62%, var(--bokeh-3), transparent),
+        radial-gradient(circle 20px at 78% 12%, var(--bokeh-4), transparent),
+        radial-gradient(circle 36px at 70% 78%, var(--bokeh-5), transparent),
+        radial-gradient(circle 24px at 6% 86%, var(--bokeh-1), transparent),
+        radial-gradient(circle 52px at 2% 40%, var(--bokeh-2), transparent),
+        radial-gradient(circle 18px at 12% 14%, var(--bokeh-4), transparent),
+        radial-gradient(circle 30px at 52% 94%, var(--bokeh-3), transparent);
+    background-repeat: no-repeat;
+}
+
+/* у героя страниц услуг уже есть зелёный отсвет — оставляем его под огнями */
+html[data-holiday] .service-hero {
+    background-image:
+        radial-gradient(circle 46px at 94% 16%, var(--bokeh-1), transparent),
+        radial-gradient(circle 28px at 86% 30%, var(--bokeh-2), transparent),
+        radial-gradient(circle 60px at 98% 64%, var(--bokeh-3), transparent),
+        radial-gradient(circle 20px at 76% 10%, var(--bokeh-4), transparent),
+        radial-gradient(circle 24px at 4% 84%, var(--bokeh-5), transparent),
+        radial-gradient(ellipse at 85% 30%, rgba(162, 219, 0, 0.12), transparent 55%);
+}
+
+/* --- карточки при наведении — холодный отсвет --- */
+html[data-holiday] :is(
+    .card-2,
+    .card-3,
+    .review-card,
+    .case-card,
+    .installment-card,
+    .info-cards-list > li,
+    .services-catalog-card,
+    .contacts-card
+) {
+    transition: all .35s ease;
+}
+
+html[data-holiday] :is(
+    .card-2,
+    .card-3,
+    .review-card,
+    .case-card,
+    .installment-card,
+    .info-cards-list > li,
+    .services-catalog-card,
+    .contacts-card
+):hover {
+    box-shadow: 0 0 0 1px var(--glow-line), 0 16px 48px var(--glow);
+}
+
+/* --- главные кнопки перевязаны лентами, как подарки ---
+   Две ленты крест-накрест (не под прямым углом) у левого края кнопки и
+   бант на перекрестье. Ленты — тканевые: горошек, клетка, полоска,
+   шотландка; поверх — едва заметное плетение ткани. Бант — неровные петли
+   со складками и хвосты с вырезом.
+
+   Устроено псевдоэлементами: ::before — ленты (узор, вырезанный маской
+   в две косые полосы), ::after — бант (тот же узор, маска-силуэт и
+   рисунок складок поверх). У каждой кнопки свои цвет и узор:
+   --bow, --ribbon-pattern. --rb — ширина зоны лент слева. */
+
+html[data-holiday] :is(
+    .get-lead-button,
+    .mobile-cta-main,
+    .service-hero-button--primary,
+    .form-get-lead-button,
+    .quiz-button--primary,
+    .installment-button
+) {
+    --rb: 64px;
+    --bow: #C8323A;
+    --weave: repeating-linear-gradient(135deg, rgba(0, 0, 0, .08) 0 1px, transparent 1px 3px);
+    --ribbon-pattern:
+        radial-gradient(circle, rgba(255, 255, 255, .9) 0 1.5px, transparent 2px) 0 0 / 7px 7px,
+        radial-gradient(circle, rgba(255, 255, 255, .9) 0 1.5px, transparent 2px) 3.5px 3.5px / 7px 7px;
+    position: relative;
+    overflow: visible;
+    padding-left: calc(var(--rb) + 6px); /* текст не заходит на ленты */
+}
+
+/* ленты */
+html[data-holiday] :is(
+    .get-lead-button,
+    .mobile-cta-main,
+    .service-hero-button--primary,
+    .form-get-lead-button,
+    .quiz-button--primary,
+    .installment-button
+)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--rb);
+    border-radius: 999px 0 0 999px; /* как левый край кнопки-«таблетки» */
+    background: var(--weave), var(--ribbon-pattern), var(--bow);
+    -webkit-mask:
+        linear-gradient(74deg, transparent calc(50% - 6px), #000 calc(50% - 6px) calc(50% + 6px), transparent calc(50% + 6px)),
+        linear-gradient(-60deg, transparent calc(50% - 6px), #000 calc(50% - 6px) calc(50% + 6px), transparent calc(50% + 6px));
+    mask:
+        linear-gradient(74deg, transparent calc(50% - 6px), #000 calc(50% - 6px) calc(50% + 6px), transparent calc(50% + 6px)),
+        linear-gradient(-60deg, transparent calc(50% - 6px), #000 calc(50% - 6px) calc(50% + 6px), transparent calc(50% + 6px));
+    pointer-events: none;
+}
+
+/* бант на перекрестье */
+html[data-holiday] :is(
+    .get-lead-button,
+    .mobile-cta-main,
+    .service-hero-button--primary,
+    .form-get-lead-button,
+    .quiz-button--primary,
+    .installment-button
+)::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 19px);
+    left: calc(var(--rb) / 2 - 28px);
+    width: 56px;
+    height: 39px;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 84' fill='none' stroke-linecap='round'%3E%3Cg stroke='rgba(30,10,10,.45)' stroke-width='2.2'%3E%3Cpath d='M58 37 C50 24 36 10 20 12 C8 14 3 26 9 36 C15 45 34 46 57 42'/%3E%3Cpath d='M62 37 C69 22 85 8 101 11 C113 14 117 27 110 36 C103 44 84 45 63 42'/%3E%3Cpath d='M55 44 C51 56 44 67 33 80 L41 78 L44 84 C52 72 58 58 61 46'/%3E%3Cpath d='M65 44 C70 55 77 66 88 77 L80 77 L78 83 C69 71 63 58 59 46'/%3E%3Cpath d='M51 33 C54 29 66 29 69 33 C71 38 70 44 68 48 C63 51 56 51 52 48 C50 44 49 38 51 33'/%3E%3C/g%3E%3Cg stroke='rgba(30,10,10,.3)' stroke-width='1.6'%3E%3Cpath d='M56 39 C46 32 32 24 18 22 M55 41 C44 40 28 38 12 33 M64 39 C74 31 88 22 102 20 M65 41 C76 40 92 38 108 32 M55 35 C56 40 56 44 54 48 M65 35 C64 40 64 44 66 48 M52 52 C48 62 43 70 37 78 M68 52 C72 62 77 69 83 75'/%3E%3C/g%3E%3Cg stroke='rgba(255,255,255,.35)' stroke-width='1.4'%3E%3Cpath d='M22 17 C30 16 40 22 48 30 M98 16 C90 15 80 21 72 29'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat,
+        var(--weave),
+        var(--ribbon-pattern),
+        var(--bow);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 84'%3E%3Cpath d='M58 37 C50 24 36 10 20 12 C8 14 3 26 9 36 C15 45 34 46 57 42 Z'/%3E%3Cpath d='M62 37 C69 22 85 8 101 11 C113 14 117 27 110 36 C103 44 84 45 63 42 Z'/%3E%3Cpath d='M55 44 C51 56 44 67 33 80 L41 78 L44 84 C52 72 58 58 61 46 Z'/%3E%3Cpath d='M65 44 C70 55 77 66 88 77 L80 77 L78 83 C69 71 63 58 59 46 Z'/%3E%3Cpath d='M51 33 C54 29 66 29 69 33 C71 38 70 44 68 48 C63 51 56 51 52 48 C50 44 49 38 51 33 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 84'%3E%3Cpath d='M58 37 C50 24 36 10 20 12 C8 14 3 26 9 36 C15 45 34 46 57 42 Z'/%3E%3Cpath d='M62 37 C69 22 85 8 101 11 C113 14 117 27 110 36 C103 44 84 45 63 42 Z'/%3E%3Cpath d='M55 44 C51 56 44 67 33 80 L41 78 L44 84 C52 72 58 58 61 46 Z'/%3E%3Cpath d='M65 44 C70 55 77 66 88 77 L80 77 L78 83 C69 71 63 58 59 46 Z'/%3E%3Cpath d='M51 33 C54 29 66 29 69 33 C71 38 70 44 68 48 C63 51 56 51 52 48 C50 44 49 38 51 33 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    transform: rotate(-4deg);
+    pointer-events: none;
+    transition: transform .3s ease;
+}
+
+/* при наведении бант чуть покачивается */
+html[data-holiday] :is(
+    .get-lead-button,
+    .mobile-cta-main,
+    .service-hero-button--primary,
+    .form-get-lead-button,
+    .quiz-button--primary,
+    .installment-button
+):hover::after {
+    transform: rotate(-12deg) scale(1.06);
+}
+
+/* свой цвет и узор у каждой кнопки */
+
+/* первый экран — красный в белый горошек (значения по умолчанию выше) */
+
+/* страницы услуг — синяя клетка-виши */
+html[data-holiday] .service-hero-button--primary {
+    --bow: #2F5E9E;
+    --ribbon-pattern:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, .42) 0 3px, transparent 3px 6px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, .42) 0 3px, transparent 3px 6px);
+}
+
+/* форма — золото в косую кремовую полоску */
+html[data-holiday] .form-get-lead-button {
+    --bow: #C08A24;
+    --ribbon-pattern: repeating-linear-gradient(45deg, rgba(255, 246, 222, .75) 0 2px, transparent 2px 6px);
+}
+
+/* рассрочка — шотландка в холодных тонах */
+html[data-holiday] .installment-button {
+    --bow: #5F8DB0;
+    --ribbon-pattern:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, .4) 0 1px, transparent 1px 7px),
+        repeating-linear-gradient(90deg, rgba(200, 50, 58, .6) 0 1.5px, transparent 1.5px 9px),
+        repeating-linear-gradient(0deg, rgba(20, 40, 70, .28) 0 3px, transparent 3px 9px);
+}
+
+/* квиз — зелёная в мелкий горошек */
+html[data-holiday] .quiz-button--primary {
+    --bow: #1F7A4D;
+    --ribbon-pattern: radial-gradient(circle, rgba(255, 255, 255, .85) 0 1.1px, transparent 1.5px) 0 0 / 5px 5px;
+}
+
+/* нижняя панель на телефоне — бордовая клетка; зона лент уже */
+html[data-holiday] .mobile-cta-main {
+    --rb: 40px;
+    padding-left: 44px;
+    padding-right: 8px;
+    white-space: nowrap; /* на узкой панели надпись не переносится */
+    --bow: #8E2430;
+    --ribbon-pattern:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, .4) 0 2.5px, transparent 2.5px 5px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, .4) 0 2.5px, transparent 2.5px 5px);
+}
+
+html[data-holiday] .mobile-cta-main::after {
+    top: calc(50% - 15px);
+    left: calc(var(--rb) / 2 - 22px);
+    width: 44px;
+    height: 31px;
+}
+
+/* --- персонажи, которые выглядывают из-за края (HolidayPeekers) ---
+   Рисунок смотрит вверх; блок повёрнут к нужному краю (--rot) и выезжает
+   вдоль своей оси (--shift): медленно — наружу, быстро — обратно. */
+.holiday-peeker {
+    --shift: 0px;
+    --scale: 1;
+    position: fixed;
+    z-index: 8500; /* под мобильным меню (9000), над остальным */
+    width: 120px;
+    height: 150px;
+    transform-origin: 0 0;
+    transform: rotate(var(--rot)) scale(var(--scale)) translateY(var(--shift));
+    pointer-events: none;
+    filter: drop-shadow(0 6px 10px rgba(30, 50, 70, .25));
+}
+
+.holiday-peeker svg {
+    display: block;
+}
+
+.holiday-peeker--shown {
+    --shift: -116px;
+    transition: transform 1.6s cubic-bezier(.2, .75, .3, 1);
+}
+
+.holiday-peeker--hiding {
+    --shift: 0px;
+    transition: transform .24s cubic-bezier(.6, 0, .9, .45);
+}
+
+@media (max-width: 768px) {
+    .holiday-peeker {
+        --scale: .68;
+    }
+}
+
+/* --- футер: поздравление и график --- */
+
+html[data-holiday] footer {
+    position: relative;
+}
+
+html[data-holiday] .holiday-footer.holiday-any {
+    display: block;
+}
+
+/* кромка инея по верху футера */
+html[data-holiday] footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 14px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 16'%3E%3Cpath d='M0 0H160V4L155 8L151 4L146 11L141 5L134 7L128 3L122 9L116 4L110 6L103 2L97 10L92 5L85 7L79 3L72 8L66 4L60 12L54 5L47 7L41 3L35 9L29 4L22 6L16 2L10 8L5 4L0 6Z' fill='%23DDEBF3' fill-opacity='.85'/%3E%3C/svg%3E") repeat-x top / 160px 14px;
+    pointer-events: none;
+}
+
+.holiday-footer-greeting {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 24px;
+    padding: 6px 0 22px;
+    margin-bottom: 8px;
+    border-bottom: .5px solid rgba(255, 255, 255, .12);
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    color: var(--gray-on-dark);
+}
+
+.holiday-footer-script {
+    font-family: var(--comforter-font);
+    font-size: 30px;
+    line-height: 1;
+    color: var(--winter-accent);
+}
+
+.holiday-footer-schedule {
+    color: var(--base-white);
+}
+
+.holiday-footer-link {
+    margin-left: auto;
+    color: var(--base-white);
+    text-decoration: none;
+    border-bottom: 1px solid var(--winter-accent);
+}
+
+.holiday-footer-link:hover {
+    color: var(--winter-accent);
+}
+
+@media (max-width: 768px) {
+    .holiday-footer-link {
+        margin-left: 0;
+    }
+}
+
+/* --- страница 404 --- */
+
+html[data-holiday] .holiday-404.holiday-any {
+    display: flex;
+}
+
+.holiday-404 {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+/* пикап развёрнут — уезжает «не туда» */
+.holiday-404 .holiday-art-pickup {
+    width: 220px;
+    height: 97px;
+    transform: scaleX(-1);
+}
+
+.holiday-404-script {
+    font-family: var(--comforter-font);
+    font-size: 36px;
+    line-height: 1;
+    color: var(--winter-accent);
+}
+
+/* --- сугробы на нижней панели телефона ---
+   Неровные горки снега по верхнему краю панели «Оставить заявку». */
+@media (max-width: 768px) {
+    html[data-holiday] .mobile-cta-bar {
+        position: relative;
+    }
+
+    html[data-holiday] .mobile-cta-bar::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: calc(100% - 3px);
+        height: 15px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 16' preserveAspectRatio='none'%3E%3Cpath d='M0 16V12C10 12 14 6 24 6C34 6 38 11 46 11C54 11 57 2 70 2C83 2 86 12 96 12C104 12 108 8 116 8C126 8 130 13 140 13C150 13 153 4 164 4C173 4 176 10 180 11V16Z' fill='%23F4F8FB'/%3E%3Cpath d='M0 16V14C12 14 30 13 46 13C62 13 80 14 96 14C116 14 140 15 180 13V16Z' fill='%23D6E4EE'/%3E%3Cg fill='%23FFFFFF'%3E%3Ccircle cx='66' cy='5' r='1'/%3E%3Ccircle cx='160' cy='7' r='.9'/%3E%3Ccircle cx='22' cy='9' r='.8'/%3E%3C/g%3E%3C/svg%3E") repeat-x bottom / 180px 15px;
+        filter: drop-shadow(0 -1px 2px rgba(0, 0, 0, .12));
+        pointer-events: none;
+    }
+}
+
+/* --- новогодний логотип: «t» в «auto» — трость-леденец ---
+   В шапке и футере лежат оба логотипа (logo.svg и logo-newyear.svg,
+   dark-logo.svg и dark-logo-newyear.svg), в праздники показывается второй. */
+.logo-newyear {
+    display: none;
+}
+
+html[data-holiday] .logo-standard {
+    display: none;
+}
+
+html[data-holiday] .logo-newyear {
+    display: inline;
+}
+
+/* --- кнопки «Позвонить» в венке ---
+   Шапка (компьютер и телефон) и нижняя панель телефона. Венок — кольцо
+   из хвои вокруг круглой кнопки, бант снизу; рисунок — отдельным файлом
+   public/images/holiday/wreath.svg (браузер кеширует его один раз). */
+html[data-holiday] .desktop-header-contacts,
+html[data-holiday] .mobile-header-buttons-wrapper > a:first-child,
+html[data-holiday] .mobile-cta-icon[href^="tel:"] {
+    position: relative;
+}
+
+html[data-holiday] .desktop-header-contacts::before,
+html[data-holiday] .mobile-header-buttons-wrapper > a:first-child::before,
+html[data-holiday] .mobile-cta-icon[href^="tel:"]::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    background: url("/images/holiday/wreath.svg") no-repeat center / contain;
+    filter: drop-shadow(0 2px 3px rgba(20, 50, 30, .25));
+}
+
+/* значок телефона 40 px слева в блоке контактов */
+html[data-holiday] .desktop-header-contacts::before {
+    left: -12px;
+    top: calc(50% - 32px);
+    width: 64px;
+    height: 64px;
+}
+
+html[data-holiday] .mobile-header-buttons-wrapper > a:first-child::before {
+    left: -12px;
+    top: -12px;
+    width: 64px;
+    height: 64px;
+}
+
+/* на нижней панели кнопка 46 px — венок плотнее, листья ложатся на край */
+html[data-holiday] .mobile-cta-icon[href^="tel:"]::before {
+    left: -9px;
+    top: -9px;
+    width: 64px;
+    height: 64px;
+}
+
+/* место под венок: не наезжать на номер, меню и соседние кнопки */
+html[data-holiday] .desktop-header-contacts {
+    gap: 22px;
+}
+
+html[data-holiday] .mobile-header-buttons-wrapper {
+    gap: 22px;
+}
+
+@media (max-width: 768px) {
+    html[data-holiday] .mobile-cta-bar {
+        gap: 10px;
+    }
+}

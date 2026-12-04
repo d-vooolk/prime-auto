@@ -10,14 +10,26 @@ import {LINKS} from "../../constants/links.js";
 import {NAVIGATION_URL} from "../../constants/navigation.js";
 import { CONTACTS_DATA } from "../../constants/contactsData.js";
 import YandexRatingBadge from "../_HelperComponents/YandexRatingBadge/YandexRatingBadge";
+import HolidayFooter from "@/components/Holiday/HolidayFooter";
 
 const Footer = () => {
     return (
         <footer>
+            {/* в новогодние праздники — лес, гирлянда и поздравление, см. src/lib/appearance.ts */}
+            <HolidayFooter/>
             <div className="footer-inform-wrapper">
                 <Link href={NAVIGATION_URL.home}>
                     <Image
+                        className="logo-standard"
                         src="/dark-logo.svg"
+                        alt={Alts.footer.logo}
+                        width={132}
+                        height={40}
+                    />
+                    {/* в праздники — логотип с тростью-леденцом вместо «t», см. holiday.css */}
+                    <Image
+                        className="logo-newyear"
+                        src="/dark-logo-newyear.svg"
                         alt={Alts.footer.logo}
                         width={132}
                         height={40}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import './not-found.css';
 import {NAVIGATION_URL} from "@/constants/navigation.js";
 import {CONTACTS_DATA} from "@/constants/contactsData.js";
+import Holiday404 from "@/components/Holiday/Holiday404";
 
 export const metadata = {
     title: 'Страница не найдена — Prime Auto',
@@ -21,6 +22,7 @@ const LINKS_404 = [
 
 const Custom404 = () => (
     <main className="not-found-wrapper">
+        <Holiday404/>
         <div className="not-found-code">404</div>
         <h1 className="not-found-title">Такой страницы нет</h1>
         <p className="not-found-description">

@@ -13,6 +13,10 @@ import JsonLd from "@/components/_HelperComponents/JsonLd/JsonLd";
 import DeferredAnalytics from "@/components/_HelperComponents/DeferredAnalytics/DeferredAnalytics.jsx";
 import { SITE_URL } from "@/constants/site.ts";
 import { localBusinessJsonLd, webSiteJsonLd } from "@/utils/seo.ts";
+import HolidayDecor from "@/components/Holiday/HolidayDecor";
+import { HOLIDAY_PREVIEW_SCRIPT } from "@/constants/holiday.ts";
+import { holidayHtmlAttributes } from "@/lib/appearance.ts";
+import HolidayPeekers from "@/components/Holiday/HolidayPeekers";
 
 export const metadata = {
     // База для canonical и Open Graph: без неё Next отдаёт относительные URL
@@ -60,9 +64,14 @@ export default function RootLayout({children}) {
         ReactDOM.preload(href, {as: 'font', type: 'font/woff2', crossOrigin: 'anonymous'});
     });
 
+    // Оформление (стандартное или новогоднее) — из админки, «Внешний вид»
+    const holidayAttributes = holidayHtmlAttributes();
+
     return (
-        <html lang="ru">
+        // suppressHydrationWarning: data-holiday может сменить скрипт предпросмотра (?holiday=…)
+        <html lang="ru" {...holidayAttributes} suppressHydrationWarning>
         <body id="page-start">
+        <script dangerouslySetInnerHTML={{__html: HOLIDAY_PREVIEW_SCRIPT}} />
         <JsonLd data={[localBusinessJsonLd(), webSiteJsonLd()]} />
 
         {/* GA4 и Метрика поднимаются после первого действия пользователя — см. компонент */}
@@ -85,6 +94,8 @@ export default function RootLayout({children}) {
         */}
         <Header/>
         <MobileHeader/>
+        <HolidayDecor/>
+        <HolidayPeekers/>
 
         {children}
         <Footer/>

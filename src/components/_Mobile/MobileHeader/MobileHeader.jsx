@@ -21,7 +21,16 @@ const MobileHeader = () => {
         <header className="mobile-header">
             <Link href={NAVIGATION_URL.home}>
                 <Image
+                    className="logo-standard"
                     src="/logo.svg"
+                    width={132}
+                    height={40}
+                    alt={Alts.header.logo}
+                />
+                {/* в праздники — логотип с тростью-леденцом вместо «t», см. holiday.css */}
+                <Image
+                    className="logo-newyear"
+                    src="/logo-newyear.svg"
                     width={132}
                     height={40}
                     alt={Alts.header.logo}

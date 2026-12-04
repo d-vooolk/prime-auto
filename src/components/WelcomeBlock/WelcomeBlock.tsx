@@ -7,6 +7,7 @@ import {LINKS} from "@/constants/links";
 import LeadButton from "@/components/LeadModal/LeadButton";
 import TelegramIcon from "@/components/LeadModal/TelegramIcon";
 import ViberIcon from "@/components/LeadModal/ViberIcon";
+import HolidayGiftNote from "@/components/Holiday/HolidayGiftNote";
 import YandexRatingBadge from "@/components/_HelperComponents/YandexRatingBadge/YandexRatingBadge";
 
 /*
@@ -86,6 +87,9 @@ const WelcomeBlock = () => (
                     <a href={LINKS.yandexMap} target="_blank" rel="noopener noreferrer">Как проехать</a>
                 </span>
             </address>
+
+            {/* в новогодние праздники — карточка «Подарок водителю», см. src/lib/appearance.ts */}
+            <HolidayGiftNote/>
         </div>
 
         <div className="welcome-car">
