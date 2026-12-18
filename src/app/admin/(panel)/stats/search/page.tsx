@@ -37,6 +37,9 @@ const PosChange = ({now, before}: {now: number; before: number | null}) => {
     return <span style={{color: delta > 0 ? "var(--a-accent)" : "var(--a-danger)"}}>{delta > 0 ? "▲" : "▼"} {Math.abs(delta).toFixed(1)}</span>;
 };
 
+// у Google окно 28 дней, у запросов Вебмастера — 14 (src/lib/seo-collect.mjs)
+const periodDays = ({from, to}: {from: string; to: string}) => Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000) + 1;
+
 const Totals = ({title, totals, dates}: {title: string; totals: EngineTotals | null; dates: {from: string; to: string} | null}) => (
     <section className="a-card">
         <h2 className="a-h2">{title}</h2>
@@ -48,7 +51,7 @@ const Totals = ({title, totals, dates}: {title: string; totals: EngineTotals | n
                     <div><div className="a-note">CTR</div><b style={{fontSize: 26}}>{(totals.ctr * 100).toFixed(1)}%</b></div>
                     <div><div className="a-note">Ср. позиция</div><b style={{fontSize: 26}}>{pos(totals.position)}</b> {totals.position !== null && <PosChange now={totals.position} before={totals.prevPosition} />}</div>
                 </div>
-                {dates && <p className="a-hint" style={{marginTop: 8}}>{dates.from} — {dates.to}, сравнение с предыдущими 28 днями.</p>}
+                {dates && <p className="a-hint" style={{marginTop: 8}}>{dates.from} — {dates.to}, сравнение с предыдущими {periodDays(dates)} днями.</p>}
             </>
         ) : <p className="a-note">Нет данных.</p>}
     </section>
@@ -154,7 +157,7 @@ const SearchPage = async ({searchParams}: PageProps) => {
             <section className="a-card">
                 <h2 className="a-h2">Точки роста</h2>
                 <p className="a-hint">
-                    Запросы на 4–20 месте с показами от 10 за 28 дней (без брендовых). Страница почти в топе — усилить:
+                    Запросы на 4–20 месте с показами от 10 за период (без брендовых). Страница почти в топе — усилить:
                     дописать текст под запрос, добавить FAQ, фото, внутренние ссылки, или написать статью.
                 </p>
                 <QueryTable rows={report.growth} empty="Подходящих запросов нет." />

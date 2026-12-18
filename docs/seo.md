@@ -58,3 +58,26 @@ node scripts/seo-report.mjs
 | Search Console | `sc-domain:prime-auto.by` | сервисный аккаунт `vdf-seo-reader@vdf-seo.iam.gserviceaccount.com`, права «Ограниченные» |
 | Вебмастер | `https:prime-auto.by:443` | OAuth-токен Яндекса |
 | Метрика | 103843698 | тот же токен |
+
+## IndexNow
+
+Яндексу и Bing о новых и изменённых адресах сообщаем через IndexNow, не
+дожидаясь, пока они перечитают sitemap. Код — `src/lib/indexnow.mjs`, ключ —
+файл `public/5b4e4e1d22f3b4c09288ef94cbe6da0c.txt`. Если меняете ключ, меняйте
+и файл.
+
+- Статьи: при публикации, правке и снятии сайт отправляет адреса сам
+  (`src/lib/revalidate.ts`), только в продакшене.
+- Страницы из кода: `deploy.sh` после переключения запускает
+  `node scripts/indexnow.mjs --changed`. Скрипт отправляет адреса, у которых
+  дата в sitemap не раньше прошлого запуска (`var/indexnow-last.txt`). Лог —
+  `/var/log/prime-auto-indexnow.log`.
+- Все адреса разом: `node scripts/indexnow.mjs --all`.
+
+## Запросы Вебмастера
+
+Метод `search-queries/popular` с конца октября 2026 отдаёт пустой список.
+Запросы берём из `query-analytics/list`, а он отдаёт только последние 14 дней,
+уже посчитанные Яндексом. Поэтому у Яндекса в отчёте и админке период 14 дней,
+а не 28. Прошлые 14 дней `search-collect.mjs` берёт из снимка двухнедельной
+давности.

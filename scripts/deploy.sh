@@ -144,6 +144,13 @@ log "сброс кэша nginx"
 rm -rf "$NGINX_CACHE"/* 2>/dev/null || true
 systemctl reload nginx
 
+# --- 9a. IndexNow ---------------------------------------------------------
+# Яндексу и Bing — адреса страниц, у которых сменилась дата в sitemap с
+# прошлого деплоя (scripts/indexnow.mjs). Не вышло — деплой не валим.
+log "IndexNow: изменённые страницы"
+docker compose run --rm --no-deps tools node scripts/indexnow.mjs --changed >> /var/log/prime-auto-indexnow.log 2>&1 \
+    || log "IndexNow не принял адреса — см. /var/log/prime-auto-indexnow.log"
+
 # --- 10. Гасим старый цвет ------------------------------------------------
 # С задержкой, чтобы запросы, уже принятые старым процессом, успели дожить.
 log "через ${DRAIN_SECONDS}с останавливаю prime-auto-$ACTIVE"

@@ -11,6 +11,7 @@ import {SERVICE_HERO} from "@/constants/serviceHero";
 import LeadButton from "@/components/LeadModal/LeadButton";
 import {ARTICLE_EXPERT} from "@/constants/team";
 import {NAVIGATION_URL} from "@/constants/navigation";
+import {LINKS} from "@/constants/links";
 
 /** Дата в подписи под заголовком — человекочитаемо, в разметке остаётся ISO */
 export const formatArticleDate = (ms: number) =>
@@ -55,8 +56,22 @@ const ArticleToc = ({body}: {body: string}) => {
     );
 };
 
+/*
+  Вторая ссылка в карточке услуги — для статей, где читатель часто уже
+  сделал то, о чём статья, и ему нужна другая услуга. Статья о законности
+  Bi-Led — первая по трафику, а обращений с неё в 10 раз меньше, чем со
+  статьи «Bi-LED линзы что это» (срез 18.12.2026): её читают те, у кого
+  линзы уже стоят и впереди техосмотр.
+*/
+const CARD_EXTRA: Record<string, {href: string; text: string}> = {
+    'bi-led-v-fary-v-belarusi-kogda-eto-zakonno-a-kogda-net': {
+        href: NAVIGATION_URL.regulirovka,
+        text: 'Bi-Led уже стоит? Регулировка перед техосмотром — 50 руб., около 15 минут →',
+    },
+};
+
 /* Карточка услуги рубрики в середине статьи: цена «от», срок и запись */
-const ArticleServiceCard = ({href, title}: {href: string; title: string}) => {
+const ArticleServiceCard = ({href, title, extra}: {href: string; title: string; extra?: {href: string; text: string}}) => {
     const hero = SERVICE_HERO[href];
     return (
         <aside className="article-service-card">
@@ -74,13 +89,37 @@ const ArticleServiceCard = ({href, title}: {href: string; title: string}) => {
                 </LeadButton>
                 <Link href={href} className="article-service-card-link">Цены и подробности →</Link>
             </div>
+            {extra && <Link href={extra.href} className="article-service-card-extra">{extra.text}</Link>}
         </aside>
     );
 };
 
+/*
+  Призыв в конце статьи. Карточка в середине продаёт услугу рубрики, а
+  дочитавший до конца часто не уверен, его ли это случай. Самый короткий
+  путь — фото фары в мессенджер: из поиска пишут в Telegram и Viber чаще,
+  чем оставляют заявку. Клики по ссылкам считаются целями сами
+  (src/utils/analytics.js).
+*/
+const ArticlePhotoCta = ({title}: {title: string}) => (
+    <aside className="article-photo-cta">
+        <div className="article-photo-cta-title">Не уверены, что с вашей фарой?</div>
+        <p className="article-photo-cta-text">
+            Пришлите фото или короткое видео фары — мастер подскажет, что с ней, и сориентирует по цене.
+        </p>
+        <div className="article-photo-cta-actions">
+            <a href={LINKS.telegram} className="article-photo-cta-button" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a href={LINKS.viber} className="article-photo-cta-button">Viber</a>
+            <LeadButton className="article-photo-cta-lead" message={`Прочитал статью «${title}», хочу показать фару мастеру.`}>
+                Оставить заявку
+            </LeadButton>
+        </div>
+    </aside>
+);
+
 /**
  * Статья: заголовок, обложка, аннотация, оглавление, текст с карточкой услуги
- * в середине, вопросы-ответы и ссылки по теме. Одна и та же на сайте и в
+ * в середине, призыв прислать фото, вопросы-ответы и ссылки по теме. Одна и та же на сайте и в
  * предпросмотре админки.
  */
 const ArticleView = ({article}: {article: ArticleRecord}) => {
@@ -127,8 +166,10 @@ const ArticleView = ({article}: {article: ArticleRecord}) => {
 
             <ArticleContent
                 body={article.body}
-                middle={<ArticleServiceCard href={category.service.href} title={category.service.title} />}
+                middle={<ArticleServiceCard href={category.service.href} title={category.service.title} extra={CARD_EXTRA[article.slug]} />}
             />
+
+            <ArticlePhotoCta title={article.title} />
 
             <ArticleFaq items={article.faq} />
 

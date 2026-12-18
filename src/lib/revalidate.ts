@@ -3,6 +3,7 @@ import path from "node:path";
 import {revalidatePath} from "next/cache";
 import {NAVIGATION_URL} from "@/constants/navigation";
 import {getConfig} from "./config";
+import {notifyIndexNow} from "./indexnow.mjs";
 
 /**
  * Обновление страниц статей после правки в админке.
@@ -15,6 +16,8 @@ import {getConfig} from "./config";
  * revalidatePath работает только внутри запроса, поэтому фоновые задачи сами
  * его не вызывают: они оставляют пометку, а обновляет страницы запрос,
  * которым админка спрашивает о ходе задачи.
+ *
+ * Яндексу и Bing о тех же адресах сообщаем через IndexNow (src/lib/indexnow.mjs).
  */
 
 export const purgeNginxCache = (): void => {
@@ -30,9 +33,12 @@ export const purgeNginxCache = (): void => {
 };
 
 export const revalidateArticles = (...slugs: string[]): void => {
+    // до revalidatePath: вне запроса он бросает, а поисковикам сообщить нужно всё равно
+    const unique = [...new Set(slugs.filter(Boolean))];
+    notifyIndexNow([NAVIGATION_URL.articles, ...unique.map((slug) => `${NAVIGATION_URL.articles}/${slug}`)]);
     // "layout" — вместе со списком обновляются страницы рубрик и пагинации
     revalidatePath(NAVIGATION_URL.articles, "layout");
-    for (const slug of new Set(slugs.filter(Boolean))) {
+    for (const slug of unique) {
         revalidatePath(`${NAVIGATION_URL.articles}/${slug}`);
     }
     revalidatePath("/sitemap.xml");

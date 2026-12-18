@@ -181,7 +181,7 @@ function webmasterSection(result) {
 
   const totalShows = (rows) => rows.reduce((sum, row) => sum + (yandexIndicator(row, "TOTAL_SHOWS") ?? 0), 0);
   const totalClicks = (rows) => rows.reduce((sum, row) => sum + (yandexIndicator(row, "TOTAL_CLICKS") ?? 0), 0);
-  lines.push(`### Итого по популярным запросам (до 500)\n`);
+  lines.push(`### Итого по запросам (до 1000, окно Вебмастера — 14 дней)\n`);
   lines.push(
     table(
       ["Показатель", "Сейчас", "Было", "Изменение"],

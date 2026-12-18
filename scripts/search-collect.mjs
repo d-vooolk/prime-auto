@@ -3,8 +3,9 @@
   Снимок поисковой статистики в базу: node scripts/search-collect.mjs
 
   Search Console, Вебмастер и Метрика (src/lib/seo-collect.mjs) за последние
-  28 дней и предыдущие 28 — одной записью на день в search_snapshots. Вкладка
-  «Поиск» в админке показывает свежий снимок. Хранятся 30 последних дней.
+  28 дней и предыдущие 28 (запросы Вебмастера — 14 и 14) — одной записью на
+  день в search_snapshots. Вкладка «Поиск» в админке показывает свежий снимок.
+  Хранятся 30 последних дней.
 
   На сервере — cron раз в сутки (нужен node 20, на котором собран
   better-sqlite3). Ключи: var/gsc-key.json и var/yandex-token.txt.
@@ -25,8 +26,25 @@ const data = await collectSearch({
   yandexTokenFile: path.join(SECRETS, "yandex-token.txt"),
 });
 
+/*
+  Запросы Вебмастера приходят только за последние 14 дней (seo-collect.mjs),
+  прошлые 14 берём из снимка, где окно запросов кончалось накануне нынешнего.
+*/
+function previousYandexQueries(db) {
+  const dates = data.webmaster?.data?.dates;
+  if (!data.webmaster?.ok || !dates?.previous) return;
+  for (const row of db.prepare("SELECT data FROM search_snapshots ORDER BY day DESC").iterate()) {
+    const old = JSON.parse(row.data).webmaster?.data;
+    if (old?.dates?.current?.to === dates.previous.to && old.queries?.length) {
+      data.webmaster.data.previousQueries = old.queries;
+      return;
+    }
+  }
+}
+
 const problems = ["google", "webmaster", "metrika"].filter((key) => !data[key]?.ok);
 const db = openDatabase(Database, DB);
+previousYandexQueries(db);
 const day = isoDay(Date.now());
 db.prepare(
   `INSERT INTO search_snapshots (day, collected_at, data) VALUES (?, ?, ?)

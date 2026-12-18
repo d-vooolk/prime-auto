@@ -31,6 +31,12 @@ export function periods(days, lagDays) {
   };
 }
 
+/** Период той же длины, что from–to, сразу перед ним */
+export function periodBefore(from, to) {
+  const length = Date.parse(to) - Date.parse(from) + DAY_MS;
+  return { from: isoDay(Date.parse(from) - length), to: isoDay(Date.parse(from) - DAY_MS) };
+}
+
 async function requestJson(url, init = {}, timeout = 60000) {
   const response = await fetch(url, { ...init, signal: AbortSignal.timeout(timeout) });
   const text = await response.text();
@@ -134,17 +140,52 @@ async function collectWebmaster(token, hostId) {
   const host = `${api}/user/${userId}/hosts/${encodeURIComponent(hostId)}`;
   const month = periods(28, 1);
   const history = periods(HISTORY_DAYS, 1).current;
-  const indicators = ["TOTAL_SHOWS", "TOTAL_CLICKS", "AVG_SHOW_POSITION", "AVG_CLICK_POSITION"];
-  const popular = (range) => {
-    const params = new URLSearchParams({
-      order_by: "TOTAL_SHOWS",
-      device_type_indicator: "ALL",
-      date_from: range.from,
-      date_to: range.to,
-      limit: "500",
+  /*
+    Запросы — из «Аналитики запросов» (query-analytics). Старый метод
+    search-queries/popular с конца октября 2026 отдаёт пустой список за любой
+    период после ~25.10, а новый отдаёт только последние 14 дней, которые
+    Яндекс уже посчитал (заканчиваются за 4–5 дней до сегодня), по дням.
+    Складываем дни в строку прежнего вида — { query_text, indicators } —
+    чтобы отчёт и админка читали её как раньше; позиция — средняя,
+    взвешенная по показам. Прошлого периода метод не даёт: его подставляет
+    scripts/search-collect.mjs из снимка двухнедельной давности.
+  */
+  const analytics = async () => {
+    const rows = [];
+    for (let offset = 0; offset < 1000; offset += 500) {
+      const body = await requestJson(`${host}/query-analytics/list`, {
+        method: "POST",
+        headers: { ...headers, "content-type": "application/json" },
+        body: JSON.stringify({ offset, limit: 500, device_type_indicator: "ALL", text_indicator: "QUERY" }),
+      });
+      const page = body.text_indicator_to_statistics ?? [];
+      rows.push(...page);
+      if (page.length < 500) break;
+    }
+    const days = new Set();
+    const queries = rows.map((row) => {
+      let shows = 0;
+      let clicks = 0;
+      let weighted = 0;
+      const byDate = new Map();
+      for (const stat of row.statistics ?? []) {
+        days.add(stat.date);
+        if (!byDate.has(stat.date)) byDate.set(stat.date, {});
+        byDate.get(stat.date)[stat.field] = stat.value;
+      }
+      for (const day of byDate.values()) {
+        shows += day.IMPRESSIONS ?? 0;
+        clicks += day.CLICKS ?? 0;
+        weighted += (day.POSITION ?? 0) * (day.IMPRESSIONS ?? 0);
+      }
+      return {
+        query_text: row.text_indicator?.value ?? "",
+        url: row.popular_complementary_indicator?.value ?? "",
+        indicators: { TOTAL_SHOWS: shows, TOTAL_CLICKS: clicks, AVG_SHOW_POSITION: shows ? weighted / shows : null },
+      };
     });
-    for (const indicator of indicators) params.append("query_indicator", indicator);
-    return requestJson(`${host}/search-queries/popular?${params}`, { headers }).then((body) => body.queries ?? []);
+    const sorted = [...days].sort();
+    return { queries: queries.filter((row) => row.query_text), from: sorted[0], to: sorted.at(-1) };
   };
   const queryHistoryParams = new URLSearchParams({
     device_type_indicator: "ALL",
@@ -155,7 +196,7 @@ async function collectWebmaster(token, hostId) {
 
   const optional = (promise, fallback) => promise.catch(() => fallback);
 
-  const [summary, diagnostics, sitemaps, userSitemaps, queries, previousQueries, events, inSearch, queryHistory] =
+  const [summary, diagnostics, sitemaps, userSitemaps, recent, events, inSearch, queryHistory] =
     await Promise.all([
       requestJson(`${host}/summary`, { headers }),
       requestJson(`${host}/diagnostics`, { headers }).then((body) => body.problems ?? {}),
@@ -164,8 +205,7 @@ async function collectWebmaster(token, hostId) {
         requestJson(`${host}/user-added-sitemaps?limit=100`, { headers }).then((body) => body.sitemaps ?? []),
         [],
       ),
-      popular(month.current),
-      popular(month.previous),
+      analytics(),
       optional(
         requestJson(`${host}/search-urls/events/samples?limit=100`, { headers }).then((body) => body.samples ?? []),
         [],
@@ -185,7 +225,11 @@ async function collectWebmaster(token, hostId) {
       ),
     ]);
 
-  return { dates: month, summary, diagnostics, sitemaps, userSitemaps, queries, previousQueries, events, inSearch, queryHistory };
+  // даты — окно запросов, а не 28 дней: по ним подписан период в отчёте и админке
+  const dates = recent.from
+    ? { current: { from: recent.from, to: recent.to }, previous: periodBefore(recent.from, recent.to) }
+    : month;
+  return { dates, summary, diagnostics, sitemaps, userSitemaps, queries: recent.queries, previousQueries: [], events, inSearch, queryHistory };
 }
 
 async function collectMetrika(token, counter) {

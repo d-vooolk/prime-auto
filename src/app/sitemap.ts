@@ -34,7 +34,7 @@ const STATIC_PAGES: SitemapEntry[] = [
     {path: NAVIGATION_URL.gruzovye, priority: 0.8, changeFrequency: 'monthly', updated: '2026-11-11'},
     {path: NAVIGATION_URL.obuchenie, priority: 0.5, changeFrequency: 'monthly', updated: '2026-11-11'},
     {path: NAVIGATION_URL.sertifikat, priority: 0.5, changeFrequency: 'monthly', updated: '2026-11-11'},
-    {path: NAVIGATION_URL.polirovkaOkleyka, priority: 0.9, changeFrequency: 'monthly', updated: '2026-10-15'},
+    {path: NAVIGATION_URL.polirovkaOkleyka, priority: 0.9, changeFrequency: 'monthly', updated: '2026-12-19'},
     {path: NAVIGATION_URL.tehObsluzhivaniye, priority: 0.9, changeFrequency: 'monthly', updated: '2026-10-10'},
     {path: NAVIGATION_URL.regulirovka, priority: 0.9, changeFrequency: 'monthly', updated: '2026-11-19'},
     {path: NAVIGATION_URL.zapotevaniye, priority: 0.9, changeFrequency: 'monthly', updated: '2026-10-15'},

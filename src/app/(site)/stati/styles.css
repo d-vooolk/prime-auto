@@ -882,6 +882,70 @@ ol.article-list {
     text-underline-offset: 3px;
 }
 
+.article-service-card-extra {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--base-green);
+    font-size: 15px;
+    text-underline-offset: 3px;
+}
+
+/* --- призыв прислать фото в конце статьи --- */
+.article-photo-cta {
+    margin: 36px 0;
+    padding: 22px 26px;
+    border-radius: 20px;
+    border: 1px solid rgba(162, 219, 0, 0.45);
+    font-family: Inter, sans-serif;
+}
+
+.article-photo-cta-title {
+    font-family: Montserrat, sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    line-height: 125%;
+}
+
+.article-photo-cta-text {
+    margin: 8px 0 16px;
+    font-size: 15px;
+    line-height: 155%;
+}
+
+.article-photo-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.article-photo-cta-button {
+    padding: 12px 22px;
+    border-radius: 24px;
+    background: var(--base-dark);
+    color: var(--base-white);
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.article-photo-cta-button:hover {
+    background: var(--base-green);
+    color: var(--base-dark);
+}
+
+.article-photo-cta-lead {
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font-family: Inter, sans-serif;
+    font-size: 15px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
 /* --- читайте также --- */
 .article-readmore {
     max-width: 820px;
@@ -946,6 +1010,10 @@ ol.article-list {
 
     .article-service-card {
         padding: 22px 18px;
+    }
+
+    .article-photo-cta {
+        padding: 20px 18px;
     }
 
     .article-readmore ul {
