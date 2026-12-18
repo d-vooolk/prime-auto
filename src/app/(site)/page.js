@@ -24,8 +24,8 @@ export default function Home() {
   return (
       <main>
           <WelcomeBlock/>
-          <HomeRepair/>
           <Services/>
+          <HomeRepair/>
           <HeadlightQuiz/>
           <AboutCompany/>
           <ReviewsBlock/>
