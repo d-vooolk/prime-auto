@@ -37,7 +37,8 @@ const SERVICES = [
 const WelcomeBlock = () => (
     <section className="welcome-block-wrapper">
         <div className="welcome-block">
-            <h1 className="desktop-h1">Мастерская автосвета в Минске</h1>
+            {/* «ремонт фар» — первым: по нему поисковики ведут на главную (см. META.general) */}
+            <h1 className="desktop-h1">Ремонт фар и автосвет в Минске</h1>
 
             <ul className="welcome-services">
                 {SERVICES.map((service) => (

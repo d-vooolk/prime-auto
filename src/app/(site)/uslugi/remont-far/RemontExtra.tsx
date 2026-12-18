@@ -3,29 +3,19 @@ import Link from "next/link";
 import '@/components/_HelperComponents/ServiceExtra/styles.css';
 import LeadButton from "@/components/LeadModal/LeadButton";
 import {NAVIGATION_URL} from "@/constants/navigation";
+import {REPAIR_PRICES} from "@/app/(site)/uslugi/remont-far/constants";
 
 /*
   Дополнительные разделы страницы «Ремонт фар» — под точку роста
   «ремонт фар в минске» (528 показов за 28 дней, 6-е место, CTR 0,2%) и
   кластер «восстановление фар» (~200 показов, 5–9 место), которого на
-  странице почти не было. Цены и сроки — из прайса и «Фактов» в seo-plan.md:
-  меняется прайс — правьте и таблицу.
+  странице почти не было. Таблица цен по поломкам — REPAIR_PRICES в constants.ts
+  (она же на главной).
 */
-
-const DAMAGE: {problem: string; work: string; price: string; time: string; href?: string}[] = [
-    {problem: "Мутное, жёлтое или сколотое стекло", work: "Замена стекла: разборка с прогревом, новое стекло, сборка на герметике", price: "работа 150–200 руб. + стекло", time: "обычно за день", href: NAVIGATION_URL.zamenaStekla},
-    {problem: "Разбито стекло после камня или ДТП", work: "Замена стекла, чистка фары изнутри от осколков", price: "работа 150–200 руб. + стекло", time: "обычно за день", href: NAVIGATION_URL.zamenaStekla},
-    {problem: "Трещина в корпусе", work: "Сварка ремонтными прутками, проверка герметичности", price: "4 руб. за 1 см шва + разборка", time: "обычно за день"},
-    {problem: "Сломаны крепления («уши»)", work: "Восстановление креплений пластиком, усиление", price: "4 руб. за 1 см шва", time: "обычно в день обращения"},
-    {problem: "Не горит, мигает или пожелтел ДХО", work: "Диагностика, ремонт платы и светодиодов, световоды", price: "от 100 руб.", time: "обычно за день", href: NAVIGATION_URL.remontLed},
-    {problem: "Конденсат или вода внутри", work: "Поиск причины, переуплотнение, проверка герметичности", price: "150–200 руб.", time: "обычно за день", href: NAVIGATION_URL.zapotevaniye},
-    {problem: "Не работает корректор, электрика внутри", work: "Ремонт проводки и электромонтаж внутри фары", price: "от 30 руб.", time: "по объёму работ"},
-    {problem: "Тусклый свет, выгорел отражатель", work: "Замена модуля на Bi-Led — вместо восстановления отражателя", price: "под ключ от 700 руб. за две фары + модули", time: "обычно за день", href: NAVIGATION_URL.biled},
-];
 
 /*
   Сравнение «ремонт / новая оригинальная / аналог» таблицей, а не текстом:
-  нейросети и сниппеты берут таблицы дословно. Цифры — те же, что в DAMAGE
+  нейросети и сниппеты берут таблицы дословно. Цифры — те же, что в REPAIR_PRICES
   и в колонке «Ремонт или новая фара» ниже.
 */
 const COMPARISON: {option: string; price: string; light: string; when: string}[] = [
@@ -58,7 +48,7 @@ const RemontExtra = () => (
                         <tr><th>Что случилось</th><th>Что делаем</th><th>Цена</th><th>Срок</th></tr>
                         </thead>
                         <tbody>
-                        {DAMAGE.map((row) => (
+                        {REPAIR_PRICES.map((row) => (
                             <tr key={row.problem}>
                                 <td><b>{row.href ? <Link href={row.href}>{row.problem}</Link> : row.problem}</b></td>
                                 <td>{row.work}</td>

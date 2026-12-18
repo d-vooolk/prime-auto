@@ -14,11 +14,11 @@ interface SitemapEntry {
 }
 
 const STATIC_PAGES: SitemapEntry[] = [
-    {path: NAVIGATION_URL.home, priority: 1, changeFrequency: 'weekly', updated: '2026-11-09'},
+    {path: NAVIGATION_URL.home, priority: 1, changeFrequency: 'weekly', updated: '2026-12-19'},
     {path: NAVIGATION_URL.uslugi, priority: 0.9, changeFrequency: 'monthly', updated: '2026-10-15'},
     {path: NAVIGATION_URL.uluchsheniyeKachestvaSveta, priority: 0.9, changeFrequency: 'monthly', updated: '2026-10-15'},
     {path: NAVIGATION_URL.biled, priority: 0.9, changeFrequency: 'monthly', updated: '2026-10-15'},
-    {path: NAVIGATION_URL.remont, priority: 0.9, changeFrequency: 'monthly', updated: '2026-11-19'},
+    {path: NAVIGATION_URL.remont, priority: 0.9, changeFrequency: 'monthly', updated: '2026-12-19'},
     {path: NAVIGATION_URL.zamenaStekla, priority: 0.8, changeFrequency: 'monthly', updated: '2026-10-15'},
     {path: NAVIGATION_URL.remontLed, priority: 0.8, changeFrequency: 'monthly', updated: '2026-10-15'},
     {path: NAVIGATION_URL.zadnieFonari, priority: 0.8, changeFrequency: 'monthly', updated: '2026-10-30'},
