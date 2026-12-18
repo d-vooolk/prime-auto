@@ -77,6 +77,10 @@ export const sourceOf = (referrer: string, utmSource: string, utmMedium: string,
     }
     if (/^(cpc|ppc|paid|cpm|banner)/i.test(utmMedium) || /yandex_direct|direct|ads/i.test(utmSource)) return {source: "ads", host};
     if (host && (host === siteHost || host.endsWith(`.${siteHost}`))) return {source: "internal", host};
+    // ссылка сайта в карточках Google Бизнеса, Яндекс Карт и 2ГИС помечена utm_medium=maps:
+    // без метки переход из карточки Google приходит с google.com и считался бы поиском,
+    // а из приложения карт — вообще без адреса
+    if (/^maps$/i.test(utmMedium)) return {source: "maps", host: utmSource || host};
     // раньше Яндекса и Google: alice.yandex.ru и gemini.google.com — это ответы нейросетей, не поиск
     if (AI_REFERRER.test(host)) return {source: "ai", host};
     if (!host && AI_REFERRER.test(utmSource)) return {source: "ai", host: utmSource};
