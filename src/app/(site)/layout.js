@@ -29,6 +29,8 @@ export const metadata = {
         // Bing Webmaster Tools — индекс Bing нужен ChatGPT и Copilot
         other: {
             'msvalidate.01': '4F6BEDF39D989DD244FE584306FFAF31',
+            // Meta Business — подтверждение домена для Facebook/Instagram
+            'facebook-domain-verification': 'dbpnc1oikqdfgnn5qkikhcwa38wnbf',
         },
     },
     openGraph: {
