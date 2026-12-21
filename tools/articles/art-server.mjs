@@ -82,6 +82,22 @@ if (cmd === "list") {
     db.prepare(`UPDATE articles SET ${set.map((f) => `${f} = ?`).join(", ")}${set.length ? ", " : ""}notes = ?, updated_at = ? WHERE id = ?`)
         .run(...values, notes, Date.now(), id);
     console.log("updated", id, set.join(","));
+} else if (cmd === "put-published") {
+    // дописки в опубликованную статью: только текст и FAQ; страница обновится по revalidate (час), кеш nginx чистим сами
+    const id = Number(args[0]);
+    const data = JSON.parse(fs.readFileSync(args[1], "utf8"));
+    const cur = db.prepare("SELECT status, body, faq FROM articles WHERE id = ?").get(id);
+    if (!cur) throw new Error("нет статьи " + id);
+    if (cur.status !== "published") throw new Error("статья не опубликована: " + cur.status);
+    const body = data.body ?? cur.body;
+    const faq = data.faq ? JSON.stringify(data.faq) : cur.faq;
+    if (body.length < cur.body.length) throw new Error(`текст стал короче (${cur.body.length} → ${body.length}) — дописки не удаляют текст`);
+    const backup = DB.replace(/\.db$/, "") + `-backup-${new Date().toISOString().slice(0, 10)}-additions.db`;
+    if (!fs.existsSync(backup)) await db.backup(backup);
+    db.prepare("UPDATE articles SET body = ?, faq = ?, updated_at = ? WHERE id = ?").run(body, faq, Date.now(), id);
+    const dir = db.prepare("SELECT value FROM settings WHERE key = 'NGINX_CACHE_DIR'").get()?.value;
+    if (dir && fs.existsSync(dir)) for (const entry of fs.readdirSync(dir)) fs.rmSync(`${dir}/${entry}`, {recursive: true, force: true});
+    console.log("updated", id, `body ${cur.body.length} → ${body.length}`, `faq ${JSON.parse(cur.faq || "[]").length} → ${JSON.parse(faq).length}`);
 } else if (cmd === "publish-queue") {
     // порядок публикации: ids через запятую; только проверенные черновики
     const ids = args[0].split(",").map(Number).filter((id) => {

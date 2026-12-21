@@ -6,6 +6,7 @@ python art.py enqueue <file.json>       новые темы в очередь с
 python art.py dump <id,id,…> <файл>    выгрузить несколько статей разом (JSON по строке на статью)
 python art.py get <id> <файл.json>     выгрузить статью (title, meta_*, excerpt, body, faq, cover, task — задание)
 python art.py put <id> <файл.json>     записать изменённые поля (те же ключи) и пометить «проверено Claude»
+python art.py put-published <id> <файл.json>  дописки в опубликованную статью: body и/или faq (текст не может стать короче)
 python art.py upload <картинка>        залить WebP в var/uploads/2026/10 → печатает адрес /uploads/2026/10/…
 python art.py audit <id,id,…>          картинки статей: адреса /uploads открываются и залиты из своей папки a<id>
 python art.py published                опубликованные статьи (для перелинковки и против дублей)
@@ -71,9 +72,9 @@ def main():
         out = ssh(f"{RUN} get {int(args[0])}")
         open(args[1], "w", encoding="utf8").write(out)
         print("saved", args[1])
-    elif cmd == "put":
+    elif cmd in ("put", "put-published"):
         scp(args[1], f"{SITE}/scripts/.claude-put-{int(args[0])}.json")
-        print(ssh(f"{RUN} put {int(args[0])} scripts/.claude-put-{int(args[0])}.json; rm -f {SITE}/scripts/.claude-put-{int(args[0])}.json"), end="")
+        print(ssh(f"{RUN} {cmd} {int(args[0])} scripts/.claude-put-{int(args[0])}.json; rm -f {SITE}/scripts/.claude-put-{int(args[0])}.json"), end="")
     elif cmd in ("published", "photos", "sync-queue"):
         print(ssh(f"{RUN} {cmd}"), end="")
     elif cmd == "enqueue":
