@@ -6,7 +6,7 @@ python art.py enqueue <file.json>       новые темы в очередь с
 python art.py dump <id,id,…> <файл>    выгрузить несколько статей разом (JSON по строке на статью)
 python art.py get <id> <файл.json>     выгрузить статью (title, meta_*, excerpt, body, faq, cover, task — задание)
 python art.py put <id> <файл.json>     записать изменённые поля (те же ключи) и пометить «проверено Claude»
-python art.py put-published <id> <файл.json>  дописки в опубликованную статью: body и/или faq (текст не может стать короче)
+python art.py put-published <id> <файл.json>  дописки в опубликованную статью: body, faq и/или excerpt (текст не может стать короче)
 python art.py upload <картинка>        залить WebP в var/uploads/2026/10 → печатает адрес /uploads/2026/10/…
 python art.py audit <id,id,…>          картинки статей: адреса /uploads открываются и залиты из своей папки a<id>
 python art.py published                опубликованные статьи (для перелинковки и против дублей)

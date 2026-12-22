@@ -45,6 +45,10 @@ export const priceDataSource = [
         price: "от 100",
     },
     {
+        serviceName: "Полировка пластиковых противотуманных фар (комплект, без учёта снятия)",
+        price: "50",
+    },
+    {
         serviceName: "Регулировка света фар",
         price: "50",
     },
